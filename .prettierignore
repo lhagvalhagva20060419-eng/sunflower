@@ -1,0 +1,5 @@
+.next/
+out/
+artifacts/
+package-lock.json
+public/assets/

@@ -1,0 +1,553 @@
+.experience[data-scene="sunflower"] {
+  --page-light: #163148;
+}
+.experience[data-scene="sunflower"]:has(.flower-grid[data-growth="3"]) {
+  --page-light: #3d301d;
+}
+.experience[data-scene="gift"] {
+  --page-light: #1a293a;
+}
+.experience[data-scene="gift"]:has(.gift-grid[data-open="true"]) {
+  --page-light: #413323;
+}
+.scene-sunflower,
+.scene-gift {
+  padding-block: 0;
+}
+.flower-grid,
+.gift-grid {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  gap: 0;
+  min-block-size: max(37rem, calc(100svh - 9.25rem));
+  padding-inline: var(--film-gutter, 1.5rem);
+}
+.flower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block-end: 1.3rem;
+  --dawn: 0;
+}
+.flower-grid[data-growth="1"] {
+  --dawn: 0.13;
+}
+.flower-grid[data-growth="2"] {
+  --dawn: 0.32;
+}
+.flower-grid[data-growth="3"] {
+  --dawn: 1;
+}
+.flower-grid .flower-art,
+.gift-grid .gift-art {
+  position: absolute;
+  inset: -4.45rem auto 0 50%;
+  z-index: -1;
+  inline-size: 100vw;
+  min-block-size: 0;
+  transform: translateX(-50%);
+  isolation: isolate;
+  overflow: hidden;
+}
+.flower-grid .flower-art {
+  background:
+    radial-gradient(
+      ellipse at 67% 39%,
+      #29475cc7,
+      #192d3e40 33%,
+      transparent 68%
+    ),
+    #07101c;
+}
+.sculpture-set {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.greenhouse-set {
+  z-index: -2;
+  mask-image: linear-gradient(180deg, #000 0%, #000 79%, transparent 99%);
+}
+.greenhouse-dawn {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--dawn);
+  background:
+    radial-gradient(
+      ellipse at 68.5% 41%,
+      #fac36e64,
+      #c0894230 27%,
+      transparent 59%
+    ),
+    conic-gradient(
+      from 142deg at 83% -5%,
+      transparent 0deg,
+      #ffd18333 7deg,
+      transparent 15deg,
+      #ffcf7933 22deg,
+      transparent 30deg,
+      #f0a25b24 38deg,
+      transparent 49deg
+    );
+  mix-blend-mode: screen;
+  transition: opacity 1.7s ease-out;
+  pointer-events: none;
+}
+.flower-grid .flower-art::after,
+.gift-grid .gift-art::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(0deg, #060b13 0%, #060b1300 22%),
+    linear-gradient(90deg, #07101bf5 0%, #070f1b9e 24%, transparent 58%);
+  pointer-events: none;
+}
+.flower-subject {
+  position: absolute;
+  inset: 5.1rem max(1.25rem, calc((100vw - 81rem) / 2)) 3.7rem 40%;
+}
+.flower-copy {
+  grid-row: 1;
+  grid-column: 1;
+  align-content: center;
+  align-self: stretch;
+  gap: 0.9rem;
+  padding-block: 3rem 1.7rem;
+}
+.flower-copy .chapter-heading h1,
+.gift-heading .chapter-heading h1 {
+  font-size: clamp(3rem, 4.85vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0.25rem 1.5rem #04091088;
+}
+.flower-copy .growth-quote {
+  max-inline-size: 27rem;
+  min-block-size: 0;
+  font-size: clamp(1.18rem, 1.8vw, 1.68rem);
+  line-height: 1.47;
+  color: #e6e2d7;
+  text-shadow: 0 2px 13px #07101c;
+}
+.flower-copy .action-row {
+  margin-block-start: 0.5rem;
+}
+.flower-copy .rotation-tools {
+  color: #d2d5d4;
+  gap: 0.55rem;
+}
+.flower-copy .rotation-tools .icon-button {
+  background: #0c141dbd;
+}
+.flower-grid .growth-steps {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-self: end;
+  border: none;
+  padding-block: 0;
+  margin-inline: auto;
+  width: min(100%, 39rem);
+}
+.flower-grid .growth-steps li {
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.7rem 0.32rem 0.15rem;
+  border: none;
+  border-block-start: 1px solid #bac3bb4d;
+  color: #c9d2d5;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  overflow-wrap: normal;
+}
+.flower-grid .growth-steps li[data-current="true"] {
+  color: #ffe0a2;
+  background: transparent;
+  border-block-color: #f0c271;
+}
+.flower-grid .growth-steps li[data-done="true"] {
+  border-block-color: #aa8861;
+}
+.flower-grid .growth-steps li svg {
+  color: #aaaeb2;
+}
+.flower-grid
+  .growth-steps
+  li:is([data-current="true"], [data-done="true"])
+  svg {
+  color: #f3c572;
+}
+.flower-grid .growth-steps li[data-current="true"] svg {
+  filter: drop-shadow(0 0 9px #faad4b8a);
+}
+
+.botanical-art .unfurl-petal {
+  transform: scale(0.34, 0.23);
+  transform-origin: 0 -32px;
+  opacity: 0;
+  transition:
+    transform 0.76s var(--petal-time, 0.1s) cubic-bezier(0.19, 0.65, 0.3, 1),
+    opacity 0.4s var(--petal-time, 0.1s);
+}
+.botanical-art[data-stage="3"] .unfurl-petal {
+  transform: scale(1);
+  opacity: 1;
+}
+.botanical-pollen {
+  opacity: 0;
+  transition: opacity 0.8s 0.38s;
+}
+.botanical-art[data-stage="3"] .botanical-pollen {
+  opacity: 1;
+}
+.botanical-pollen > g,
+.sculpture-dust {
+  animation: sculpture-drift 8s ease-in-out infinite alternate;
+}
+@keyframes sculpture-drift {
+  from {
+    transform: translate(0, 6px);
+  }
+  to {
+    transform: translate(7px, -12px);
+  }
+}
+
+.gift-grid {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-block: clamp(1.95rem, 6vh, 4rem) 0.55rem;
+}
+.gift-heading {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  pointer-events: none;
+}
+.gift-heading .chapter-text {
+  color: #dbd8d1;
+  text-shadow: 0 2px 10px #07101b;
+}
+.gift-grid .gift-art {
+  background:
+    radial-gradient(
+      ellipse at 50% 63%,
+      #253344 3%,
+      #112130a6 34%,
+      transparent 66%
+    ),
+    #070e18;
+}
+.gift-grid .gift-art::after {
+  background:
+    linear-gradient(0deg, #060b13 0%, #060b1300 24%),
+    linear-gradient(180deg, #060b137f 0%, #060b1300 33%);
+}
+.gift-subject {
+  position: absolute;
+  inset: 9.4rem auto 3.75rem 50%;
+  inline-size: min(100%, 43rem);
+  transform: translateX(-50%);
+  transition: left 0.8s 0.28s cubic-bezier(0.18, 0.62, 0.25, 1);
+  pointer-events: none;
+}
+.gift-grid[data-open="true"] .gift-subject {
+  left: 31%;
+}
+.gift-grid .gift-ambient {
+  inset: -3% -8% 5%;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #f6c68364,
+    #b6713e3a 31%,
+    transparent 63%
+  );
+  transition: opacity 1.15s 0.32s;
+}
+.gift-rays {
+  position: absolute;
+  inset: -8% -16% 4%;
+  opacity: 0;
+  background: conic-gradient(
+    from -107deg at 50% 61%,
+    transparent 0,
+    #d78a4838 13deg,
+    transparent 29deg,
+    #ffc77d45 44deg,
+    transparent 68deg,
+    #ffe0a55e 84deg,
+    transparent 102deg,
+    #edb36138 125deg,
+    transparent 149deg
+  );
+  mask-image: radial-gradient(
+    ellipse at 49% 55%,
+    #000,
+    #000b 32%,
+    transparent 68%
+  );
+  transform: scale(0.7);
+  transform-origin: 50% 61%;
+  transition:
+    opacity 0.92s 0.44s ease-out,
+    transform 1.45s 0.42s cubic-bezier(0.2, 0.64, 0.29, 1);
+}
+.gift-grid[data-open="true"] .gift-rays {
+  transform: scale(1.19);
+  opacity: 1;
+}
+.gift-grid .gift-hit {
+  inset: 5.4rem 0 3.4rem;
+  inline-size: min(78vw, 38rem);
+  margin-inline: auto;
+  padding-block-end: 0.15rem;
+}
+.gift-grid .gift-hit:focus-visible {
+  outline: none;
+}
+.gift-grid .gift-hit:focus-visible > span {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+.gift-copy {
+  position: relative;
+  grid-row: 3;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+}
+.gift-grid[data-open="true"] .gift-copy {
+  grid-row: 2 / 4;
+  grid-column: 2;
+  align-self: center;
+  padding-block: 0.6rem 1rem;
+}
+.gift-grid .gift-reveal {
+  justify-items: start;
+  width: min(100%, 30rem);
+  gap: 1.04rem;
+  padding-block: 0.95rem;
+  animation: gift-ticket-arrival 0.92s 0.28s cubic-bezier(0.21, 0.67, 0.3, 1)
+    both;
+}
+@keyframes gift-ticket-arrival {
+  from {
+    opacity: 0.35;
+    transform: translateY(0.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.gift-grid .voucher {
+  position: relative;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) clamp(3.55rem, 20%, 6.1rem);
+  border: 1px solid #e9bf73;
+  border-radius: 0.32rem;
+  outline: none;
+  background:
+    repeating-linear-gradient(132deg, #805a2722 0 1px, transparent 1px 4px),
+    linear-gradient(115deg, #fff4d9 0%, #f7e7c7 57%, #ebcf99 100%);
+  color: #3a2819;
+  box-shadow:
+    0 1.25rem 3.5rem #0205088f,
+    inset 0 0 0 0.33rem #f2dbad;
+}
+.gift-grid .voucher-brand {
+  color: #54391e;
+}
+.gift-grid .voucher h2,
+.gift-grid .voucher-meta div:last-child {
+  color: #674319;
+}
+.gift-grid .voucher-item {
+  color: #302011;
+}
+.gift-grid .voucher-meta,
+.gift-grid .voucher-meta dd {
+  color: #453120;
+}
+.gift-grid .voucher-stub {
+  border-color: #805e3982;
+  color: #593d20;
+}
+.gift-grid .gift-invitation {
+  color: #eee0c9;
+  text-shadow: 0 2px 12px #07101a;
+}
+
+.experience[data-paused="true"]
+  :is(
+    .greenhouse-dawn,
+    .gift-rays,
+    .gift-subject,
+    .botanical-pollen,
+    .unfurl-petal
+  ),
+.experience[data-reduced="true"]
+  :is(
+    .greenhouse-dawn,
+    .gift-rays,
+    .gift-subject,
+    .botanical-pollen,
+    .unfurl-petal
+  ) {
+  transition: none;
+}
+.experience[data-paused="true"] .gift-grid .gift-reveal {
+  animation: none;
+}
+
+@media (max-width: 799px) {
+  .flower-grid,
+  .gift-grid {
+    min-block-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    padding-inline: 0;
+  }
+  .flower-grid {
+    padding-block: 0.5rem 1.85rem;
+  }
+  .flower-grid .flower-art,
+  .gift-grid .gift-art {
+    position: relative;
+    inset: auto auto auto 50%;
+    grid-column: 1;
+    min-block-size: 0;
+  }
+  .flower-grid .flower-art {
+    grid-row: 1;
+    block-size: clamp(18.25rem, 94vw, 34rem);
+  }
+  .greenhouse-dawn {
+    background: radial-gradient(
+      ellipse at 56% 45%,
+      #fac36e6b,
+      #c0894236 35%,
+      transparent 71%
+    );
+  }
+  .flower-grid .flower-art::after {
+    background: linear-gradient(0deg, #060b13 0%, #060b1300 32%);
+  }
+  .flower-subject {
+    inset: 0.3rem 0 0.1rem;
+  }
+  .flower-copy {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    justify-items: start;
+    gap: 0.7rem;
+    padding-block: 0.85rem 1.65rem;
+  }
+  .flower-copy .chapter-heading h1,
+  .gift-heading .chapter-heading h1 {
+    font-size: clamp(2.12rem, 8.3vw, 3.95rem);
+  }
+  .flower-copy .growth-quote {
+    font-size: clamp(1.15rem, 3.65vw, 1.5rem);
+  }
+  .flower-grid .growth-steps {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+  }
+  .flower-grid .growth-steps li {
+    font-size: clamp(0.73rem, 2.18vw, 0.89rem);
+  }
+
+  .gift-grid {
+    padding-block: 1.65rem 1.7rem;
+  }
+  .gift-heading {
+    grid-column: 1;
+    margin-block-end: 0.1rem;
+    text-align: center;
+    gap: 0.6rem;
+  }
+  .gift-heading .chapter-text {
+    font-size: 0.93rem;
+  }
+  .gift-grid .gift-art {
+    grid-row: 2;
+    block-size: clamp(19rem, 95vw, 34rem);
+  }
+  .gift-grid .gift-art::after {
+    background:
+      linear-gradient(0deg, #060b13 0%, transparent 17%),
+      linear-gradient(180deg, #060b13 0%, transparent 19%);
+  }
+  .gift-grid .gift-subject,
+  .gift-grid[data-open="true"] .gift-subject {
+    inset-block: 0.15rem 2.85rem;
+    left: 50%;
+    width: min(100%, 40rem);
+  }
+  .gift-grid .gift-hit {
+    inset: 0 0 0.65rem;
+  }
+  .gift-grid .gift-copy,
+  .gift-grid[data-open="true"] .gift-copy {
+    grid-row: 3;
+    grid-column: 1;
+    padding-block: 0;
+  }
+  .gift-grid .gift-reveal {
+    padding-block-start: 0.32rem;
+  }
+}
+
+@media (max-width: 355px) {
+  .flower-grid .growth-steps {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.5rem;
+  }
+}
+
+.gift-svg-bow .gift-ribbon-wing,
+.gift-svg-bow .gift-ribbon-knot {
+  transform-origin: 337px 229px;
+  transition:
+    transform 0.72s cubic-bezier(0.23, 0.63, 0.2, 1),
+    opacity 0.66s;
+}
+.gift-illustration[data-open="true"] .gift-svg-bow {
+  transform: none;
+  opacity: 1;
+}
+.gift-illustration[data-open="true"] .gift-ribbon-wing--left {
+  transform: translate(-35px, 30px) rotate(-41deg) scale(0.83);
+}
+.gift-illustration[data-open="true"] .gift-ribbon-wing--right {
+  transform: translate(44px, 37px) rotate(46deg) scale(0.86);
+}
+.gift-illustration[data-open="true"] .gift-ribbon-knot {
+  transform: scale(0.36);
+  opacity: 0.52;
+}
+.gift-illustration[data-open="true"] .gift-svg-lid {
+  transition-delay: 0.34s;
+}
+.experience[data-paused="true"]
+  .gift-svg-bow
+  :is(.gift-ribbon-wing, .gift-ribbon-knot) {
+  transition: none;
+}

@@ -1,0 +1,569 @@
+.scene-cafe .cafe-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  isolation: isolate;
+  position: relative;
+}
+
+.scene-cafe .cafe-screen::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5% 0 4%;
+  background: radial-gradient(ellipse at 68% 47%, #b96b332b, transparent 63%);
+  pointer-events: none;
+}
+
+.scene-cafe .cafe-title {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  justify-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  margin-block-end: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+.scene-cafe .cafe-title .chapter-heading h1 {
+  color: #ffecd2;
+  font-size: clamp(2.3rem, 4.9vw, 4.6rem);
+  line-height: 1.05;
+}
+
+.scene-cafe .cafe-title .chapter-text {
+  color: #dbc6b4;
+  text-wrap: balance;
+}
+
+.scene-cafe .cafe-art {
+  grid-area: auto;
+  position: relative;
+  width: min(100%, 65rem, max(38rem, 132svh));
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.scene-cafe .cafe-illustration {
+  mask-image:
+    linear-gradient(to bottom, #0000, #000 3.5%, #000 90%, #0000),
+    linear-gradient(to right, #0000, #000 3%, #000 97%, #0000);
+  mask-composite: intersect;
+}
+
+.scene-cafe .cafe-window-distance {
+  transform: translate(var(--cafe-x, 0px), var(--cafe-y, 0px));
+  transition: transform 0.48s cubic-bezier(0.23, 0.66, 0.27, 1);
+}
+
+:is(.experience[data-paused="true"], .experience[data-reduced="true"])
+  .cafe-window-distance {
+  transform: none;
+  transition: none;
+}
+
+.scene-cafe .cafe-festive-lights {
+  animation: cafe-lamp-drift 6.4s ease-in-out infinite alternate;
+}
+
+.scene-cafe .cafe-candle-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: candle-breathe 1.85s ease-in-out infinite alternate;
+}
+
+@keyframes cafe-lamp-drift {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes candle-breathe {
+  from {
+    transform: rotate(-6deg) scale(0.94, 0.92);
+    opacity: 0.78;
+  }
+  to {
+    transform: rotate(4deg) scale(1.05, 1);
+    opacity: 1;
+  }
+}
+
+.scene-cafe .cafe-hotspot {
+  z-index: 1;
+  width: clamp(2.75rem, 5.4vw, 4.35rem);
+  height: clamp(2.75rem, 5.4vw, 4.35rem);
+}
+
+.scene-cafe .cafe-hotspot > span {
+  width: 1.875rem;
+  height: 1.875rem;
+  color: #ffe0a4;
+  background: #141b26f2;
+  border-color: #e7be7b;
+  box-shadow:
+    0 0 0 3px #291f1b90,
+    0 0 25px #ffba5c64;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.scene-cafe
+  .cafe-hotspot:is(:hover, :focus-visible, [aria-pressed="true"])
+  > span {
+  transform: scale(1.13);
+  color: #291b10;
+  background: #ffe0a1;
+}
+
+.scene-cafe .cafe-caption {
+  width: min(100%, 60rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  border-block-start: 1px solid #d4a77952;
+  padding: 1.1rem 0.25rem 0.25rem;
+}
+
+.scene-cafe .cafe-message,
+.scene-cafe .cafe-message:has(p) {
+  display: grid;
+  min-block-size: 0;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.scene-cafe .cafe-message p {
+  animation: cafe-caption-in 0.45s ease both;
+  text-wrap: pretty;
+}
+
+@keyframes cafe-caption-in {
+  from {
+    transform: translateY(0.32rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.scene-cafe .cafe-cup[data-on="true"] .cafe-steam {
+  stroke-dasharray: 36 14;
+  animation: cafe-steam-flow 4.3s ease-in-out infinite;
+}
+@keyframes cafe-steam-flow {
+  from {
+    stroke-dashoffset: 64;
+    transform: translate(-2px, 2px);
+    opacity: 0.48;
+  }
+  53% {
+    transform: translate(4px, -2px);
+    opacity: 0.78;
+  }
+  to {
+    stroke-dashoffset: 14;
+    transform: translate(-2px, 2px);
+    opacity: 0.48;
+  }
+}
+
+.scene-cafe .wrapper-foil {
+  transition: transform 0.68s 0.11s cubic-bezier(0.24, 0.65, 0.3, 1);
+}
+
+.scene-cafe .cafe-chocolate[data-on="true"] .wrapper-foil {
+  transform: translate(5px, -1px);
+}
+
+.scene-cafe .cafe-chocolate[data-on="true"] .wrapper-flap {
+  transform: translate(-35px, -17px) rotate(-31deg) scaleX(0.4);
+}
+
+.scene-cafe .cafe-book-pages {
+  transform: scaleX(0.77) translateX(13px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.72s cubic-bezier(0.21, 0.65, 0.27, 1);
+}
+
+.scene-cafe .cafe-book[data-on="true"] .cafe-book-pages {
+  transform: none;
+}
+
+.scene-cafe .cafe-book[data-on="true"] .cafe-book-cover {
+  transform: translate(-75px, -27px) scaleX(-0.28) rotate(-21deg);
+}
+
+.scene-cafe .cafe-vase[data-on="true"] .cafe-vase-glow {
+  animation: cafe-lamp-drift 3.5s ease-in-out infinite alternate;
+}
+
+.scene-wish .wish-screen {
+  position: relative;
+  isolation: isolate;
+  min-block-size: clamp(30rem, 61svh, 44rem);
+  display: grid;
+  align-items: center;
+  padding: clamp(1.6rem, 5vw, 5.25rem);
+}
+
+.scene-wish .wish-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  min-block-size: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #0000, #000 5%, #000 85%, #0000);
+}
+
+.scene-wish .wish-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #081222e0 2%,
+    #0a1427be 29%,
+    #0d182a25 59%,
+    #0d182a00 100%
+  );
+  pointer-events: none;
+}
+
+.scene-wish .wish-copy {
+  width: min(100%, 27rem);
+  gap: 0.85rem;
+}
+
+.scene-wish .wish-copy .chapter-heading h1 {
+  font-size: clamp(2.35rem, 5.45vw, 5.35rem);
+  line-height: 1.02;
+  color: #fff0d2;
+}
+
+.scene-wish .wish-copy .chapter-text {
+  color: #e4e5ee;
+}
+
+.scene-wish .wish-form {
+  gap: 0.69rem;
+}
+
+.scene-wish .wish-form textarea {
+  background: #0c192bf2;
+  border: 1px solid #7d81938c;
+  border-radius: 0.29rem;
+  box-shadow: 0 8px 24px #060d197a;
+}
+
+.scene-wish .wish-reply {
+  color: #f9d7a1;
+  outline: none;
+}
+
+.scene-wish[data-launched="true"] .wish-reply,
+.scene-wish .wish-screen[data-launched="true"] .wish-reply {
+  animation: cafe-caption-in 0.65s ease both;
+}
+
+.scene-wish .wish-stars {
+  animation: wish-stars-drift 19s ease-in-out infinite alternate;
+}
+
+.scene-wish .wish-lantern-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: candle-breathe 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes wish-stars-drift {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.82;
+  }
+  to {
+    transform: translate(-7px, 5px);
+    opacity: 1;
+  }
+}
+
+.scene-final .final-content {
+  gap: clamp(1.25rem, 4.1vw, 3.3rem);
+}
+
+.scene-final .final-sky {
+  position: relative;
+  isolation: isolate;
+  min-block-size: clamp(21rem, 62svh, 40rem);
+  background: none;
+  overflow: hidden;
+}
+
+.scene-final .final-sky .city-art {
+  mask-image: linear-gradient(to bottom, #0000, #000 10%, #000 73%, #0000);
+}
+
+.scene-final .final-sky .city-image {
+  object-position: center 59%;
+}
+
+.scene-final .final-sky::after {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 54%, #070c1935 13%, #07112000 48%),
+    linear-gradient(to bottom, #0a142228, #0b132400 65%, #060b15e8 100%);
+}
+
+.scene-final .final-sky-text {
+  padding-inline: 0;
+  transform: translateY(-0.75rem);
+}
+
+.scene-final .final-sky-text h1 {
+  letter-spacing: clamp(0.045em, 1.55vw, 0.22em);
+}
+
+.scene-final .final-sky-text > strong {
+  font: 520 clamp(5rem, 21vw, 15rem)/0.98 var(--serif);
+  letter-spacing: -0.09em;
+  color: #ffe1a0;
+  text-shadow:
+    0 0 0.04em #fff0c3,
+    0 0 0.22em #edb25375,
+    0 0.045em 0.1em #100b16;
+}
+
+.scene-final .final-pause {
+  inset-inline-end: clamp(0.25rem, 4vw, 3.5rem);
+  inset-block-end: clamp(0.75rem, 4vw, 2.55rem);
+}
+
+.final-envelope {
+  --envelope-width: min(100%, 28rem);
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: var(--envelope-width);
+  margin-block-start: clamp(-7rem, -8vw, -2rem);
+}
+
+.envelope-button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  text-align: center;
+  color: #ffe5ad;
+  font: 660 1rem/1.3 var(--sans);
+  padding: 0 0 0.85rem;
+  border-radius: 0.5rem;
+}
+
+.envelope-button > span {
+  min-block-size: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b18957;
+  background: #211d24;
+  padding: 0.58rem 1.15rem;
+  border-radius: 0.26rem;
+}
+
+.envelope-button:hover > span {
+  color: #171422;
+  background: #fad995;
+}
+
+.envelope-artwork {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.envelope-halo,
+.envelope-insert,
+.envelope-flap,
+.envelope-seal {
+  transition:
+    opacity 0.52s ease,
+    transform 0.72s cubic-bezier(0.24, 0.69, 0.15, 1);
+}
+
+.envelope-halo {
+  opacity: 0.58;
+}
+.envelope-button:is(:hover, :focus-visible) .envelope-halo {
+  opacity: 1;
+}
+.envelope-flap {
+  transform-origin: 280px 69px;
+}
+.envelope-seal {
+  transform-origin: 280px 188px;
+}
+
+.final-envelope[data-open="true"] .envelope-flap {
+  transform: scaleY(-0.71);
+}
+
+.final-envelope[data-open="true"] .envelope-insert {
+  transform: translateY(-76px) rotate(-1.5deg);
+  transition-delay: 0.22s;
+}
+
+.final-envelope[data-open="true"] .envelope-seal {
+  opacity: 0;
+  transform: translateY(9px) scale(1.19);
+}
+
+.final-envelope[data-open="true"] .envelope-halo {
+  opacity: 1;
+}
+
+.experience[data-paused="true"]
+  :is(
+    .envelope-halo,
+    .envelope-insert,
+    .envelope-flap,
+    .envelope-seal,
+    .wrapper-foil
+  ) {
+  transition: none;
+}
+
+.scene-final .greeting-letter[hidden] {
+  display: none;
+}
+
+.scene-final .greeting-letter {
+  width: min(100%, 51rem);
+  gap: clamp(1rem, 2.8vw, 1.65rem);
+  position: relative;
+  color: #30251d;
+  background:
+    radial-gradient(ellipse at 16% 8%, #fff3d0, #fff3d000 47%),
+    radial-gradient(ellipse at 94% 100%, #ccaa726e, #e8cfa600 60%), #f0e1c4;
+  border: 1px solid #edcd8e;
+  outline: 1px solid #8765399c;
+  outline-offset: -0.48rem;
+  padding: clamp(1.55rem, 6vw, 4.65rem);
+  box-shadow: 0 24px 54px #0006;
+  animation: cafe-caption-in 0.42s ease both;
+}
+
+.scene-final .greeting-letter h2 {
+  color: #49341f;
+  scroll-margin-block-start: clamp(1rem, 4vw, 3rem);
+}
+
+.scene-final .greeting-letter h2:focus {
+  outline: none;
+}
+
+.scene-final .greeting-letter .greeting-note {
+  color: #56371f;
+  font: 480 0.95em/1.72 var(--sans);
+  border-inline-start: 2px solid #b68a49;
+  padding-inline-start: 1rem;
+}
+
+.scene-final .greeting-letter :is(.greeting-closing, .greeting-signature) {
+  color: #654021;
+}
+
+.scene-final .final-actions {
+  width: min(100%, 51rem);
+  border-block-start: 1px solid #b698663d;
+  padding-block-start: 1.15rem;
+}
+
+.scene-final .final-footer {
+  width: min(100%, 76rem);
+  justify-self: center;
+}
+
+@media (max-width: 799px) {
+  .scene-cafe .cafe-title {
+    padding-inline: 0.2rem;
+  }
+
+  .scene-wish .wish-screen {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    min-block-size: unset;
+  }
+
+  .scene-wish .wish-art {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1.46;
+    min-block-size: 10.8rem;
+    mask-image: linear-gradient(to bottom, #0000, #000 7%, #000 78%, #0000);
+  }
+
+  .scene-wish .wish-art::after {
+    background: linear-gradient(to bottom, #0c172500 65%, #0b122330);
+  }
+
+  .scene-wish .wish-copy {
+    position: relative;
+    margin-block-start: -0.48rem;
+    width: 100%;
+    padding-inline: 0.14rem;
+  }
+
+  .scene-final .final-sky {
+    min-block-size: clamp(18.5rem, 76vw, 28rem);
+  }
+
+  .scene-final .final-sky-text h1 {
+    font-size: clamp(0.98rem, 4.15vw, 2rem);
+  }
+
+  .scene-final .final-sky-text > strong {
+    font-size: clamp(4.65rem, 23vw, 9.1rem);
+  }
+
+  .scene-final .final-content {
+    gap: clamp(1.15rem, 6vw, 2.45rem);
+  }
+
+  .final-envelope {
+    --envelope-width: min(100%, 23rem);
+    margin-block-start: clamp(-4rem, -12vw, -1.6rem);
+  }
+}
+
+@media (max-width: 539px) {
+  .scene-cafe .cafe-caption {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .scene-cafe .cafe-hotspot > span {
+    width: 1.54rem;
+    height: 1.54rem;
+  }
+
+  .scene-cafe .cafe-hotspot > span > svg {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+
+  .scene-final .final-pause {
+    inset-block-end: 1.05rem;
+  }
+}
